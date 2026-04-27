@@ -1,0 +1,43 @@
+﻿@model List<Parcial1Montenegro.Models.Producto>
+@{
+    ViewData["Title"] = "INICIO";
+}
+
+<div class="text-center">
+    <h1 class="display-4">INICIO</h1>
+    <p>
+        <a asp-controller="Productos" asp-action="Create" class="btn btn-primary">Ingresar producto</a>
+    </p>
+
+    <p>
+        <a asp-controller="Productos" asp-action="Index" class="btn btn-secondary">Ver listado de productos</a>
+    </p>
+    <h3>Productos favoritos</h3>
+    @if (Model != null && Model.Any())
+    {
+        <table class="table">
+            <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Marca</th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nombre</td>
+                    <td>@item.Categoria</td>
+                    <td>@item.Precio</td>
+                    <td>@item.Marca</td>
+                </tr>
+            }
+        </table>
+    }
+    else
+    {
+        <p>No hay productos favoritos.</p>
+    }
+    
+   
+</div>

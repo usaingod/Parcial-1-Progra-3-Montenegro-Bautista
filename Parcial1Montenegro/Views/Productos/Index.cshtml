@@ -1,0 +1,65 @@
+﻿@model IEnumerable<Parcial1Montenegro.Models.Producto>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+<p>Total productos: @ViewBag.Total</p>
+<p>Favoritos: @ViewBag.Favoritos</p>
+
+<p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Volver al inicio</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>           
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Categoria)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Precio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Marca)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Favorito)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+{
+            <p>No hay productos registrados.</p>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+            <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Categoria)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Marca)
+            </td>            
+            <td>
+                @(item.Favorito ? "Sí" : "No")
+            </td>           
+           
+        </tr>
+        }
+}
+    </tbody>
+</table>
